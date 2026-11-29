@@ -34,6 +34,7 @@
   --s-listo:#7cc4ea; --s-listo-bg:#16303f; --s-bloq:#ff8597; --s-bloq-bg:#3a1d23;
   --s-hecho:#7fd3a5; --s-hecho-bg:#173327; --done:#6f6860; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -325,7 +326,7 @@ function paint() {
     const ta = box.querySelector("textarea"); if (document.activeElement !== ta && box.hidden) ta.value = s.n || "";
   });
   (DATA.preguntas || []).forEach(q => { const ta = $("#q-" + q.id); const s = state[q.id]; if (ta && document.activeElement !== ta) ta.value = (s && s.n) || ""; });
-  $("#count").textContent = done + " de " + allIds.length + " verificadas por ti" + (porVer ? " · " + porVer + " listas para que las veas" : "");
+  $("#count").textContent = done + " de " + allIds.length + " verificadas por ti" + (porVer ? " · " + porVer + (porVer === 1 ? " lista" : " listas") + " para que la" + (porVer === 1 ? "" : "s") + " veas" : "");
   $("#fill").style.width = (allIds.length ? Math.round(done * 100 / allIds.length) : 0) + "%";
 }
 
