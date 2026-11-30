@@ -111,6 +111,46 @@ td{min-width:110px}
 ol.dec{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 ol.dec .f{color:var(--muted);font-size:.85rem;margin-right:6px}
 .foot{color:var(--muted);font-size:.85rem;text-align:center}
+/* Elecciones: letra, componentes y funciones */
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{font:inherit;font-size:.85rem;font-weight:500;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:99px;padding:6px 12px;min-height:34px;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.opt:focus-visible,.acepta:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.filtros .opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rec-tag{font-size:.72rem;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.07em}
+.fonts,.comps{display:flex;flex-direction:column;gap:12px}
+.fcard,.ccard{display:flex;flex-direction:column;gap:10px}
+.fhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fname{font-weight:600}
+.wm{font-size:clamp(1.8rem,8.5vw,2.6rem);line-height:1.05;color:var(--ink);overflow-wrap:anywhere}
+.wm span{color:var(--red)}
+.fs-t{font-size:1.45rem;line-height:1.15}
+.fs-b{font-size:1rem}
+.fs-ui{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fs-btn{font-size:.95rem;font-weight:600;background:#c41e3a;color:#fff;border-radius:10px;padding:9px 14px}
+.fs-small{font-size:.82rem;color:var(--muted)}
+.fmeta{font-size:.9rem;color:var(--muted);margin:0}
+.ccard img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.ccard p{margin:0}
+.ccard a{color:var(--red);font-weight:500}
+.fn{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.fn-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.fn-n{font-weight:600}
+.fn-q{font-size:.92rem}
+.fn-e{font-size:.86rem;color:var(--muted)}
+.fn-rec{font-size:.88rem;color:var(--muted)}
+.fn-rec b{color:var(--ink);font-weight:600}
+.fn.decidida .fn-n::after{content:" ✓";color:var(--s-hecho)}
+.fn .shown,.fn .notebox{grid-column:auto}
+.c-funciona{color:var(--s-hecho);background:var(--s-hecho-bg)}
+.c-amedias{color:var(--s-curso);background:var(--s-curso-bg)}
+.c-proximamente{color:var(--s-listo);background:var(--s-listo-bg)}
+.c-escondido{color:var(--s-pend);background:var(--s-pend-bg)}
+.c-muerto{color:var(--s-bloq);background:var(--s-bloq-bg)}
+.grpcount{font-weight:500;color:var(--muted);font-size:.88rem;margin-left:6px}
+.acepta{font:inherit;font-size:.85rem;font-weight:500;color:var(--red);background:transparent;border:1px solid var(--red);
+  border-radius:10px;padding:6px 12px;min-height:34px;cursor:pointer;align-self:flex-start}
 @media (prefers-reduced-motion: reduce){.fill{transition:none}}
 </style>
 </head>
@@ -126,6 +166,36 @@ ol.dec .f{color:var(--muted);font-size:.85rem;margin-right:6px}
   </header>
 
   <nav class="chips" aria-label="Secciones" id="chips"></nav>
+
+  <section class="section" id="semana" hidden>
+    <h2>Esta semana</h2>
+    <p class="note" id="nota-semana"></p>
+    <div class="tbl"><table id="tabla-semana"></table></div>
+  </section>
+
+  <section class="section" id="preguntas" hidden>
+    <h2>Preguntas para ti</h2>
+    <p class="note">Solo lo que es decisión tuya, en orden de urgencia. Cada una trae mi recomendación; escribe o dicta tu respuesta y se guarda sola.</p>
+    <div class="card"><div id="qs"></div></div>
+  </section>
+
+  <section class="section" id="elegir" hidden>
+    <h2>Para elegir</h2>
+    <h3>Letra de la marca</h3>
+    <p class="note" id="nota-letras"></p>
+    <div class="fonts" id="letras"></div>
+    <h3>Componentes</h3>
+    <p class="note" id="nota-comps"></p>
+    <div class="comps" id="comps"></div>
+  </section>
+
+  <section class="section" id="funciones" hidden>
+    <h2 id="titulo-fn">Las funciones</h2>
+    <p class="note" id="nota-fn"></p>
+    <div class="count" id="count-fn"></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar funciones"></div>
+    <div class="section" id="grupos"></div>
+  </section>
 
   <section class="section" id="estado" hidden>
     <h2>Estado hoy</h2>
@@ -147,12 +217,6 @@ ol.dec .f{color:var(--muted);font-size:.85rem;margin-right:6px}
     <h2>Lo investigado</h2>
     <p class="note">Cada tarea con el botón Ver te trae aquí. Toca un tema para abrirlo.</p>
     <div id="invs" class="section"></div>
-  </section>
-
-  <section class="section" id="preguntas" hidden>
-    <h2>Preguntas para ti</h2>
-    <p class="note">Solo lo que es decisión tuya. Cada una trae mi recomendación; escribe o dicta tu respuesta y se guarda sola.</p>
-    <div class="card"><div id="qs"></div></div>
   </section>
 
   <section class="section" id="decisiones" hidden>
@@ -179,6 +243,7 @@ let DATA = null;
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const state = {}; const allIds = []; const listos = new Set();
+const fnIds = []; const grupos = []; const notas = []; const choiceIds = new Set();
 const statusEl = $("#status");
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
@@ -256,11 +321,181 @@ function taskLi(task) {
   return li;
 }
 
+// Botones de elección: guardan c en marcas.json. Tocar la opción elegida otra vez la quita.
+function opciones(id, valores, etiquetas) {
+  const g = el("div", "opts"); g.dataset.choice = id; g.setAttribute("role", "group");
+  valores.forEach(v => {
+    const b = el("button", "opt", etiquetas ? etiquetas.off : v); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", "false");
+    if (etiquetas) { b.dataset.on = etiquetas.on; b.dataset.off = etiquetas.off; }
+    b.addEventListener("click", () => { const cur = (state[id] || {}).c || ""; save(id, { c: cur === v ? "" : v }); });
+    g.appendChild(b);
+  });
+  choiceIds.add(id);
+  return g;
+}
+function notaLazy(cont, id, nombre) {
+  const shown = el("div", "shown"); shown.hidden = true;
+  const btn = el("button", "notebtn", "Agregar nota"); btn.type = "button";
+  let box = null;
+  btn.addEventListener("click", () => {
+    if (!box) {
+      box = el("div", "notebox");
+      const ta = document.createElement("textarea"); ta.placeholder = "Qué cambiar, qué no te gusta…"; ta.setAttribute("aria-label", "Nota: " + nombre);
+      const row = el("div", "noterow"); const saved = el("span", "saved"); row.appendChild(saved);
+      let timer = null;
+      ta.addEventListener("input", () => { saved.textContent = "Escribiendo…"; clearTimeout(timer); timer = setTimeout(() => save(id, { n: ta.value }).then(ok => { saved.textContent = ok ? "Guardado" : "No se guardó"; }), 900); });
+      addMic(row, ta); box.append(ta, row); box.hidden = true; cont.appendChild(box);
+    }
+    box.hidden = !box.hidden;
+    const ta = box.querySelector("textarea");
+    if (!box.hidden) { ta.value = (state[id] && state[id].n) || ""; ta.focus(); }
+    shown.hidden = !box.hidden || !(state[id] && state[id].n);
+    btn.textContent = box.hidden ? ((state[id] && state[id].n) ? "Editar nota" : "Agregar nota") : "Cerrar nota";
+  });
+  cont.append(btn, shown);
+  notas.push({ id, shown, btn, caja: () => box });
+}
+
+function cargarFuentes(lista) {
+  const fams = [];
+  lista.forEach(f => [f.titulo.css, f.texto.css].forEach(c => { if (!fams.includes(c)) fams.push(c); }));
+  const l = document.createElement("link"); l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?" + fams.map(c => "family=" + c).join("&") + "&display=swap";
+  document.head.appendChild(l);
+}
+function tarjetaLetra(f, m, grupo, esHoy) {
+  const c = el("div", "card fcard");
+  const top = el("div", "fhead");
+  if (f.rec) top.appendChild(el("span", "rec-tag", "Mi recomendación"));
+  top.appendChild(el("span", "fname", f.nombre));
+  if (f.estilo) top.appendChild(el("span", "who", f.estilo));
+  c.appendChild(top);
+  const fam = (x, alt) => '"' + x.fam + '", ' + alt;
+  const wm = el("div", "wm"); wm.style.fontFamily = fam(f.titulo, "serif"); wm.style.fontWeight = f.titulo.w || 700;
+  if (f.titulo.wdth) wm.style.fontStretch = f.titulo.wdth + "%";
+  if (f.titulo.may) wm.style.textTransform = "uppercase";
+  wm.append(document.createTextNode("English"), el("span", null, "Kolab"));
+  const t = el("div", "fs-t", m.titulo); t.style.fontFamily = fam(f.titulo, "serif"); t.style.fontWeight = f.titulo.w || 700;
+  if (f.titulo.wdth) t.style.fontStretch = f.titulo.wdth + "%";
+  const b = el("div", "fs-b", m.texto); b.style.fontFamily = fam(f.texto, "sans-serif");
+  const ui = el("div", "fs-ui"); const bt = el("span", "fs-btn", m.boton); bt.style.fontFamily = fam(f.texto, "sans-serif");
+  const sm = el("span", "fs-small", m.chico); sm.style.fontFamily = fam(f.texto, "sans-serif"); ui.append(bt, sm);
+  c.append(wm, t, b, ui);
+  if (f.por) c.appendChild(el("p", "fmeta", f.por));
+  if (esHoy) c.appendChild(el("p", "fmeta", "Solo para comparar."));
+  else c.appendChild(opciones(grupo, [f.id], { on: "Elegida", off: "Elegir esta" }));
+  return c;
+}
+function tarjetaComp(x) {
+  const c = el("div", "card ccard");
+  const top = el("div", "fhead");
+  if (x.rec) top.appendChild(el("span", "rec-tag", "Mi favorito"));
+  top.appendChild(el("span", "fname", x.nombre)); top.appendChild(el("span", "who", x.cat));
+  c.appendChild(top);
+  if (x.img && /^https:\/\//.test(x.img)) { const im = el("img"); im.loading = "lazy"; im.alt = "Vista previa de " + x.nombre; im.src = x.img; c.appendChild(im); }
+  c.appendChild(el("p", null, x.por));
+  if (x.riesgo) c.appendChild(el("p", "fmeta", "Ojo: " + x.riesgo));
+  c.appendChild(el("p", "fmeta", "Librerías: " + x.deps + " · Licencia: " + x.lic));
+  if (x.url && /^https:\/\//.test(x.url)) { const a = el("a", null, "Verlo en 21st.dev"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; c.appendChild(a); }
+  c.appendChild(opciones(x.id, ["Me gusta", "No"]));
+  return c;
+}
+
+const FILTROS = [["todas", "Todas"], ["sin", "Sin decidir"], ["cambiar", "Te recomiendo cambiarlas"], ["funciona", "Funcionan"], ["amedias", "A medias"],
+  ["proximamente", "Próximamente"], ["escondido", "Escondidas"], ["muerto", "Código muerto"]];
+let filtro = "todas";
+function filaFn(x, fx) {
+  const r = el("div", "fn"); r.dataset.id = x.id; r.dataset.cat = x.cat; r.dataset.rec = x.rec;
+  const h = el("div", "fn-h"); h.appendChild(el("span", "fn-n", x.f)); h.appendChild(el("span", "pill c-" + x.cat, fx.nombres[x.cat] || x.cat));
+  if (x.rol) h.appendChild(el("span", "who", x.rol));
+  r.appendChild(h);
+  if (x.q) r.appendChild(el("div", "fn-q", x.q));
+  if (x.e) r.appendChild(el("div", "fn-e", x.e));
+  const rec = el("div", "fn-rec"); rec.append(document.createTextNode("Mi recomendación: "), el("b", null, x.rec));
+  if (x.por) rec.append(document.createTextNode(" · " + x.por));
+  r.appendChild(rec);
+  r.appendChild(opciones(x.id, fx.opciones[x.cat]));
+  notaLazy(r, x.id, x.f);
+  fnIds.push(x.id);
+  return r;
+}
+function renderFunciones(fx) {
+  const total = fx.grupos.reduce((a, g) => a + g.items.length, 0);
+  $("#titulo-fn").textContent = "Las " + total + " funciones";
+  $("#nota-fn").textContent = fx.nota || "";
+  const fl = $("#filtros");
+  FILTROS.forEach(([k, t]) => {
+    const b = el("button", "opt", t); b.type = "button"; b.dataset.f = k; b.setAttribute("aria-pressed", String(k === filtro));
+    b.addEventListener("click", () => { filtro = k; aplicarFiltro(); });
+    fl.appendChild(b);
+  });
+  const cont = $("#grupos");
+  fx.grupos.forEach(g => {
+    const det = el("details", "card inv grp"); det.dataset.g = g.id;
+    const sum = el("summary"); const st = el("span", null, g.t); const cnt = el("span", "grpcount"); st.appendChild(cnt); sum.appendChild(st); det.appendChild(sum);
+    const body = el("div", "invbody");
+    const acc = el("button", "acepta", "Usar mis recomendaciones en las que faltan"); acc.type = "button";
+    acc.addEventListener("click", () => {
+      const ids = g.items.filter(x => !(state[x.id] && state[x.id].c)).map(x => x.id);
+      if (!ids.length) return;
+      g.items.forEach(x => { if (ids.includes(x.id)) { state[x.id] = Object.assign({}, state[x.id], { c: x.rec }); pendientes.add(x.id); } });
+      paint(); flush();
+    });
+    body.appendChild(acc);
+    g.items.forEach(x => body.appendChild(filaFn(x, fx)));
+    det.appendChild(body); cont.appendChild(det);
+    grupos.push({ det, cnt, acc, items: g.items.map(x => x.id) });
+  });
+}
+function aplicarFiltro() {
+  document.querySelectorAll("#filtros .opt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filtro)));
+  grupos.forEach(g => {
+    let vis = 0;
+    g.det.querySelectorAll(".fn").forEach(r => {
+      const s = state[r.dataset.id]; const dec = !!(s && s.c);
+      const ok = filtro === "todas" || (filtro === "sin" && !dec) || (filtro === "cambiar" && r.dataset.rec !== "Dejar") || r.dataset.cat === filtro;
+      r.hidden = !ok; if (ok) vis++;
+    });
+    g.det.hidden = vis === 0;
+    if (filtro !== "todas" && vis) g.det.open = true;
+  });
+}
+
 function render() {
   const d = DATA;
   if (d.titulo) { $("#titulo").textContent = d.titulo; document.title = "EnglishKolab · Plan"; }
   const chips = $("#chips");
   const chip = (href, txt) => { const a = el("a", null, txt); a.href = href; chips.appendChild(a); };
+  if (d.semana) {
+    $("#semana").hidden = false; chip("#semana", "Esta semana");
+    $("#nota-semana").textContent = d.semana.nota || ""; tabla($("#tabla-semana"), d.semana.filas || []);
+  }
+  if ((d.preguntas || []).length) {
+    $("#preguntas").hidden = false; chip("#preguntas", "Preguntas");
+    const qs = $("#qs");
+    d.preguntas.forEach(q => {
+      const div = el("div", "q");
+      div.appendChild(el("span", "qt", q.t));
+      if (q.rec) div.appendChild(el("span", "rec", q.rec));
+      const ta = document.createElement("textarea"); ta.id = "q-" + q.id; ta.placeholder = "Tu respuesta"; ta.setAttribute("aria-label", "Respuesta: " + q.t);
+      const row = el("div", "noterow"); const saved = el("span", "saved"); row.appendChild(saved);
+      let timer = null; ta.addEventListener("input", () => { saved.textContent = "Escribiendo…"; clearTimeout(timer); timer = setTimeout(() => save(q.id, { n: ta.value }).then(ok => { saved.textContent = ok ? "Guardado" : "No se guardó"; }), 900); });
+      addMic(row, ta); div.append(ta, row); qs.appendChild(div);
+    });
+  }
+  if (d.elegir) {
+    $("#elegir").hidden = false; chip("#elegir", "Para elegir");
+    const fu = d.elegir.fuentes, m = d.elegir.muestra;
+    if (fu) {
+      $("#nota-letras").textContent = fu.nota || "";
+      cargarFuentes(fu.opciones.concat(fu.hoy ? [fu.hoy] : []));
+      fu.opciones.forEach(f => $("#letras").appendChild(tarjetaLetra(f, m, fu.grupo, false)));
+      if (fu.hoy) $("#letras").appendChild(tarjetaLetra(fu.hoy, m, fu.grupo, true));
+    }
+    const co = d.elegir.componentes;
+    if (co) { $("#nota-comps").textContent = co.nota || ""; (co.items || []).forEach(x => $("#comps").appendChild(tarjetaComp(x))); }
+  }
+  if (d.funciones) { $("#funciones").hidden = false; chip("#funciones", "Funciones"); renderFunciones(d.funciones); }
   if (d.estado) {
     $("#estado").hidden = false; chip("#estado", "Estado hoy");
     $("#nota-estado").textContent = d.estado.nota || ""; tabla($("#tabla-estado"), d.estado.filas || []);
@@ -284,19 +519,6 @@ function render() {
       det.appendChild(el("summary", null, x.t));
       const body = el("div", "invbody"); (x.bloques || []).forEach(b => bloque(body, b));
       det.appendChild(body); invs.appendChild(det);
-    });
-  }
-  if ((d.preguntas || []).length) {
-    $("#preguntas").hidden = false; chip("#preguntas", "Preguntas");
-    const qs = $("#qs");
-    d.preguntas.forEach(q => {
-      const div = el("div", "q");
-      div.appendChild(el("span", "qt", q.t));
-      if (q.rec) div.appendChild(el("span", "rec", q.rec));
-      const ta = document.createElement("textarea"); ta.id = "q-" + q.id; ta.placeholder = "Tu respuesta"; ta.setAttribute("aria-label", "Respuesta: " + q.t);
-      const row = el("div", "noterow"); const saved = el("span", "saved"); row.appendChild(saved);
-      let timer = null; ta.addEventListener("input", () => { saved.textContent = "Escribiendo…"; clearTimeout(timer); timer = setTimeout(() => save(q.id, { n: ta.value }).then(ok => { saved.textContent = ok ? "Guardado" : "No se guardó"; }), 900); });
-      addMic(row, ta); div.append(ta, row); qs.appendChild(div);
     });
   }
   if ((d.decisiones || []).length) {
@@ -326,6 +548,27 @@ function paint() {
     const ta = box.querySelector("textarea"); if (document.activeElement !== ta && box.hidden) ta.value = s.n || "";
   });
   (DATA.preguntas || []).forEach(q => { const ta = $("#q-" + q.id); const s = state[q.id]; if (ta && document.activeElement !== ta) ta.value = (s && s.n) || ""; });
+  document.querySelectorAll(".opts[data-choice]").forEach(g => {
+    const v = (state[g.dataset.choice] || {}).c || "";
+    g.querySelectorAll(".opt").forEach(b => { const on = b.dataset.v === v; b.setAttribute("aria-pressed", String(on)); if (b.dataset.on) b.textContent = on ? b.dataset.on : b.dataset.off; });
+  });
+  notas.forEach(x => {
+    const s = state[x.id] || {}; const box = x.caja(); const abierta = box && !box.hidden;
+    x.shown.textContent = s.n || ""; x.shown.hidden = !s.n || abierta;
+    if (!abierta) x.btn.textContent = s.n ? "Editar nota" : "Agregar nota";
+  });
+  if (fnIds.length) {
+    const dec = id => !!(state[id] && state[id].c);
+    fnIds.forEach(id => { const r = document.querySelector('.fn[data-id="' + id + '"]'); if (r) r.classList.toggle("decidida", dec(id)); });
+    const n = fnIds.filter(dec).length;
+    $("#count-fn").textContent = n + " de " + fnIds.length + " decididas";
+    grupos.forEach(g => {
+      const k = g.items.filter(dec).length;
+      g.cnt.textContent = "· " + k + " de " + g.items.length;
+      g.acc.hidden = k === g.items.length;
+    });
+    aplicarFiltro();
+  }
   $("#count").textContent = done + " de " + allIds.length + " verificadas por ti" + (porVer ? " · " + porVer + (porVer === 1 ? " lista" : " listas") + " para que la" + (porVer === 1 ? "" : "s") + " veas" : "");
   $("#fill").style.width = (allIds.length ? Math.round(done * 100 / allIds.length) : 0) + "%";
 }
@@ -335,7 +578,7 @@ const pendientes = new Set(); let escribiendo = false;
 async function cargarMarcas() {
   const { data } = await leerJSON(BASE + "marcas.json");
   const docs = (data && data.docs) || {};
-  Object.entries(docs).forEach(([id, v]) => { if (!pendientes.has(id)) state[id] = { h: !!v.h, n: typeof v.n === "string" ? v.n : "" }; });
+  Object.entries(docs).forEach(([id, v]) => { if (!pendientes.has(id)) state[id] = { h: !!v.h, n: typeof v.n === "string" ? v.n : "", c: typeof v.c === "string" ? v.c : "" }; });
   paint();
 }
 function save(id, patch) { state[id] = Object.assign({}, state[id], patch); paint(); pendientes.add(id); return flush(); }
@@ -348,7 +591,7 @@ async function flush() {
       const { data, sha } = await leerJSON(BASE + "marcas.json");
       const docs = (data && data.docs) || {};
       const ids = [...pendientes];
-      ids.forEach(id => { const s = state[id] || {}; docs[id] = { h: !!s.h, n: s.n || "", t: Date.now() }; });
+      ids.forEach(id => { const s = state[id] || {}; docs[id] = { h: !!s.h, n: s.n || "", c: s.c || "", t: Date.now() }; });
       const body = { message: "englishkolab: " + ids.join(", "), content: b64(JSON.stringify({ docs }, null, 1)) };
       if (sha) body.sha = sha;
       const r = await gh(BASE + "marcas.json", { method: "PUT", headers: { "Content-Type": "application/json", Accept: "application/vnd.github+json" }, body: JSON.stringify(body) });
